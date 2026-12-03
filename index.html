@@ -412,6 +412,128 @@
     }
   }
 
+  /* inline text links */
+  .text-link {
+    color: var(--ruby);
+    font-weight: bold;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .text-link:hover {
+    color: var(--navy);
+  }
+
+  /* Thursday timeline: dots on a gold line */
+  .day-line-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+
+  .day-line {
+    list-style: none;
+    position: relative;
+    margin: 0 0 8px;
+    padding: 0 0 0 24px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  .day-line::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 6px;
+    bottom: 8px;
+    width: 2px;
+    background: rgba(201, 162, 39, 0.5);
+  }
+
+  .day-line li {
+    position: relative;
+    padding-bottom: 13px;
+  }
+
+  .day-line li:last-child {
+    padding-bottom: 0;
+  }
+
+  .day-line li::before {
+    content: "";
+    position: absolute;
+    left: -24px;
+    top: 3px;
+    width: 12px;
+    height: 12px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid var(--gold);
+  }
+
+  .day-line li.big::before {
+    background: var(--navy);
+    border-color: var(--navy);
+  }
+
+  .day-line b {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 0.4px;
+    color: var(--navy);
+  }
+
+  /* Travel & Stay: who's reading? */
+  .aud {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 18px;
+    padding: 3px;
+    background: rgba(27, 42, 65, 0.07);
+    border-radius: 999px;
+  }
+
+  .aud-btn {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--navy-soft);
+    background: transparent;
+    border: 0;
+    border-radius: 999px;
+    padding: 7px 14px;
+    white-space: nowrap;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .aud-btn:hover {
+    background: rgba(255, 255, 255, 0.8);
+    color: var(--navy);
+  }
+
+  .aud-btn:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  .aud-btn[aria-pressed="true"] {
+    background: var(--navy);
+    color: #fff;
+  }
+
+  #panel-travel[data-aud="local"] [data-for="travel"],
+  #panel-travel[data-aud="travel"] [data-for="local"] {
+    display: none;
+  }
+
   /* time + activity rows */
   .itinerary {
     list-style: none;
@@ -736,23 +858,20 @@
           <div class="callout">
             <div class="callout-title">The Gift Exchange</div>
             <ul class="callout-list">
-              <li>Bring your Elfster gift with you to the Cineplex on Thursday morning.</li>
+              <li>Don’t forget to bring your Elfster a gift from their list on <a class="text-link" href="https://www.elfster.com/gift-exchanges/104bc5e2-fe3f-47f0-9aa8-7f6eb9e79315/?join=mta0" target="_blank" rel="noopener">Elfster</a>. It comes with you to the Cineplex on Thursday morning.</li>
               <li><b>Wrap it.</b> Make it cute, divas. Give it some personality. (Gift bags are tolerated. We know some of you tried your best.)</li>
               <li><b>Write a clear To and From</b> on the gift so it ends up in the right hands and nobody has to play detective.</li>
             </ul>
           </div><br>
-The Itinerary
-          <ul class="itinerary">
-            <li><b>8:15 &ndash; 9:00 a.m.</b> <span>Arrive at Cineplex. Fruit, muffins &amp; drinks provided.</span></li>
-            <li><b>9:00 a.m. &ndash; 12:00 p.m.</b> <span>AGM: Year in Review (yawn, but important)</span></li>
-            <li><b>12:00 &ndash; 1:00 p.m.</b> <span>Lunch</span></li>
-            <li><b>1:00 &ndash; 3:00 p.m.</b> <span>Holiday festivities, including the gift exchange</span></li>
-            <li><b>3:00 p.m.</b> <span>&amp; we’re off! Everyone heads to the Hard Rock.</span></li>
-          </ul>
-
-          <div class="event-desc" style="margin: 14px 0 12px;">
-            <b>Getting there:</b> Local? Pls drive yourself if possible! Out-of-towners get a bus, and we’ll sort rides if you can’t drive (details on Travel &amp; Stay).
-          </div>
+<div class="day-line-title">Thursday at a glance</div>
+          <ol class="day-line">
+            <li><b>8:15 &ndash; 9:00 a.m.</b> Arrive at Cineplex. Fruit, muffins &amp; drinks provided.</li>
+            <li><b>9:00 a.m.</b> AGM: Year in Review (yawn, but important)</li>
+            <li><b>12:00 p.m.</b> Lunch</li>
+            <li><b>1:00 p.m.</b> Holiday festivities, including the gift exchange</li>
+            <li><b>3:00 p.m.</b> &amp; we’re off! Everyone heads to the Hard Rock.</li>
+            <li class="big"><b>5:30 p.m.</b> The BIG BUSH BASH</li>
+          </ol>
 
           <div class="event-tags">
             <span class="tag">📍 Venue: Cineplex Cinemas Lansdowne VIP Theatre</span>
@@ -784,12 +903,17 @@ The Itinerary
       <div class="stars-divider">◆ ◇ ◆ ◇ ◆</div>
     </div>
 
-    <div class="panel" role="tabpanel" id="panel-travel" aria-labelledby="tab-travel" hidden>
+    <div class="panel" role="tabpanel" id="panel-travel" aria-labelledby="tab-travel" data-aud="travel" hidden>
       <h2>Travel &amp; Stay</h2>
       <div class="panel-sub">Your guide to getting here, sleeping somewhere and knowing where your suitcase is supposed to be.</div>
+      <div class="aud" role="group" aria-label="Show me the info for">
+        <button type="button" class="aud-btn" data-aud="travel" aria-pressed="true">I’m travelling in</button>
+        <button type="button" class="aud-btn" data-aud="local" aria-pressed="false">I’m local</button>
+      </div>
       <div class="timeline">
 
-        <div class="event event-big">
+        <!-- HIDDEN: Navan booking card. Remove this comment wrapper to show it again.
+        <div class="event event-big" data-for="travel">
           <span class="event-when">Action needed</span>
           <div class="event-title">Book your travel on Navan</div>
           <div class="event-desc">
@@ -801,8 +925,9 @@ The Itinerary
           </div>
           <div class="event-tags"><a class="cta" href="https://app.navan.com/u/travel/events/dc05f3b0-8bfa-4546-8294-a4d76ad72766/invitation" target="_blank" rel="noopener">Book on Navan</a></div>
         </div>
+        -->
 
-        <div class="event">
+        <div class="event" data-for="travel">
           <span class="event-when">Paid out Nov 30</span>
           <div class="event-title">Meal Stipend: $115</div>
           <div class="event-desc">
@@ -812,7 +937,7 @@ The Itinerary
           </div>
         </div>
 
-        <div class="event">
+        <div class="event" data-for="travel">
           <span class="event-when">Mon Dec 7 &ndash; Tue Dec 8</span>
           <div class="event-title">Out-of-Town Arrivals + Your Hyatt Stay</div>
           <div class="event-desc">
@@ -829,13 +954,27 @@ The Itinerary
           </div>
         </div>
 
-        <div class="event event-big">
+        <div class="event event-big" data-for="travel">
           <span class="event-when">Heads up &middot; Getting around</span>
           <div class="event-title">All aboard, out-of-towners</div>
           <div class="event-desc">
             A bus is waiting for you! It’ll take you from the <strong>Hyatt</strong> to the <strong>Cineplex</strong> and on to the <strong>Hard Rock</strong>, so you can sit back and let someone else do the driving.
             <br><br>
             Extra seats are limited, so <strong>Ottawa friends</strong>, please plan to drive yourselves. If that’s not an option, no stress. We’ll coordinate rides and Ubers for you.
+          </div>
+        </div>
+
+        <div class="event" data-for="local">
+          <span class="event-when">Thursday &middot; Driving</span>
+          <div class="event-title">Getting there + parking</div>
+          <div class="event-desc">
+            Local? Please drive yourself if possible! If you can’t drive, no stress, we’ll sort rides for you. Just let us know.
+            <br><br>
+            Cineplex parking validation covers your <strong>first four hours</strong>. Our day runs longer than that, so you’ll pay the regular parking fee for the extra time when you exit the lot.
+            <br><br>
+            An extra 2.5 hours is estimated at <strong>$12 per vehicle</strong>.
+            <br><br>
+            Keep your <strong>parking ticket</strong> on you, you’ll need it on the way out.
           </div>
         </div>
 
@@ -848,6 +987,8 @@ The Itinerary
             <br><br>
             So yes: bring the outfit, the shoes, the makeup, the hair tools, the emergency backup outfit. Whatever you
             need to transform from daytime to Bash-ready.
+            <br><br>
+            <strong>Check-out is 11 a.m. on Friday.</strong>
           </div>
         </div>
 
@@ -948,6 +1089,15 @@ The Itinerary
       <div class="timeline">
 
         <div class="event">
+          <div class="event-title">Check-in and check-out</div>
+          <div class="event-desc">
+            <strong>Check-in:</strong> 3 p.m. on Thursday.
+            <br>
+            <strong>Check-out:</strong> 11 a.m. on Friday.
+          </div>
+        </div>
+
+        <div class="event">
           <div class="event-title">Finding The Joint</div>
           <div class="event-desc">
             The Gala takes place in an event space called <strong>The Joint</strong>.
@@ -1038,7 +1188,10 @@ The Itinerary
       document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
     }
     if (focus) tab.focus();
-    history.replaceState(null, '', '#' + tab.id.replace('tab-', ''));
+    // Keeps the URL shareable. Some embedded viewers block this, so it must never break the page.
+    try {
+      history.replaceState(null, '', '#' + tab.id.replace('tab-', ''));
+    } catch (e) { /* not allowed here, tabs still work */ }
   }
 
   tabs.forEach((tab, i) => {
@@ -1057,6 +1210,22 @@ The Itinerary
 
   const initial = document.getElementById('tab-' + location.hash.slice(1));
   if (initial) showTab(initial);
+
+  // ----- Travel & Stay: show what applies to me -----
+  const travelPanel = document.getElementById('panel-travel');
+  const audBtns = Array.from(document.querySelectorAll('.aud-btn'));
+
+  function setAudience(aud) {
+    travelPanel.dataset.aud = aud;
+    audBtns.forEach((b) => b.setAttribute('aria-pressed', b.dataset.aud === aud));
+    try { localStorage.setItem('bushbalm-audience', aud); } catch (e) { /* storage blocked, fine */ }
+  }
+
+  audBtns.forEach((b) => b.addEventListener('click', () => setAudience(b.dataset.aud)));
+
+  let savedAud = 'travel';
+  try { savedAud = localStorage.getItem('bushbalm-audience') || 'travel'; } catch (e) { /* storage blocked, fine */ }
+  setAudience(savedAud === 'local' ? 'local' : 'travel');
 
   // ----- Snowfall on canvas -----
   const canvas = document.getElementById('snow-canvas');
