@@ -165,6 +165,15 @@
     letter-spacing: 2px;
   }
 
+  .cheese-box .subtitle .address {
+    display: block;
+    margin-top: 14px;
+    font-size: 12px;
+    font-weight: normal;
+    letter-spacing: 0.4px;
+    text-transform: none;
+  }
+
   .cheese-box .subtitle::after {
     content: "";
     display: block;
@@ -583,6 +592,32 @@
     padding: 3px 10px;
   }
 
+  a.tag {
+    text-decoration: none;
+  }
+
+  /* linked pills get a small arrow so people know they open a map */
+  a.tag::after {
+    content: " ↗";
+    font-size: 10px;
+  }
+
+  a.tag:hover {
+    background: rgba(27, 42, 65, 0.12);
+    color: var(--navy);
+  }
+
+  .event-title + .day-line,
+  .event-desc + .day-line {
+    margin-top: 10px;
+  }
+
+  .day-line li span.note {
+    display: block;
+    font-size: 12px;
+    color: var(--navy-soft);
+  }
+
   /* key words in the plain lists keep the marker-pen highlight */
   .info-list strong {
     color: var(--navy);
@@ -815,7 +850,9 @@
 -->
   <div class="cheese-box">
     <h1>Bushbalm Holiday Shenanigans</h1>
-    <div class="subtitle">December 9th &amp; 10th, 2026 ✷ Ottawa Edition</div>
+    <div class="subtitle">December 9th &amp; 10th, 2026 ✷ Ottawa Edition
+      <span class="address"><b>Bushbalm Headquarters</b><br>2934 Baseline Road, Suite 302, Ottawa, ON K2H 1B2</span>
+    </div>
 
     <div class="tabs" role="tablist" aria-label="Holiday party info">
       <button class="tab" role="tab" id="tab-schedule" aria-controls="panel-schedule" aria-selected="true">Schedule</button>
@@ -830,15 +867,36 @@
       <div class="timeline">
 
         <div class="event">
+          <span class="event-when">Wed Dec 9 &middot; Daytime</span>
+          <div class="event-title">Office Festivities</div>
+          <ol class="day-line">
+            <li><b>12:00 p.m.</b> Lunch at the office. Chipotle is on us! Grab your food, find a spot and enjoy some quality time with your fellow Bushbuds.</li>
+            <li><b>1:00 p.m.</b> Manzilian webinar, for our PRO and Education teams</li>
+            <li><b>3:00 p.m.</b> Santa’s coming to TOWN! Join us in Room 302 by the kitchen for some festive fun.</li>
+          </ol>
+          <div class="event-desc" style="margin-top: 10px;">
+            After the festive fun, head home (or back to the hotel) to freshen up before bowling.
+          </div>
+          <div class="event-tags">
+            <a class="tag" href="https://share.google/R5OBdvjK731RCw9Fq" target="_blank" rel="noopener">📍 Venue: Bushbalm office</a>
+          </div>
+        </div>
+
+        <div class="event">
           <span class="event-when">Wed Dec 9 &middot; Evening</span>
           <div class="event-title">Bowling Night</div>
           <div class="event-desc">
             Friendly competition and questionable athletic ability. Potentially lifelong rivalries.
             Tim, please do not scare whoever ends up on your team.
           </div>
+          <ol class="day-line">
+            <li><b>6:00 p.m.</b> Bowling begins</li>
+            <li><b>6:30 p.m.</b> Food is served</li>
+            <li><b>8:00 p.m.</b> Bowling wraps up</li>
+          </ol>
           <div class="event-tags">
             <span class="tag">⏰ Time: 6pm &ndash; 8pm</span>
-            <span class="tag">📍 Venue: Kanata Splitsville</span>
+            <a class="tag" href="https://share.google/1h7PMybWHZSKdQt8X" target="_blank" rel="noopener">📍 Venue: Kanata Splitsville</a>
           </div>
         </div>
 
@@ -852,6 +910,7 @@
               <li>Thursday is one big day-to-night adventure, so whatever you need for the day <em>and</em> the Big Bash is coming with you.</li>
               <li><b>Out-of-towners:</b> Check out of the Hyatt Thursday morning and bring all your bags with you.</li>
               <li><b>Locals:</b> This applies to you too, divas. Bring what you need for the whole day/night.</li>
+              <li>Luggage and overnight bags will be stored at the Cineplex coat check.</li>
             </ul>
           </div><br>
 
@@ -860,21 +919,26 @@
             <ul class="callout-list">
               <li>Don’t forget to bring your Elfster a gift from their list on <a class="text-link" href="https://www.elfster.com/gift-exchanges/104bc5e2-fe3f-47f0-9aa8-7f6eb9e79315/?join=mta0" target="_blank" rel="noopener">Elfster</a>. It comes with you to the Cineplex on Thursday morning.</li>
               <li><b>Wrap it.</b> Make it cute, divas. Give it some personality. (Gift bags are tolerated. We know some of you tried your best.)</li>
-              <li><b>Write a clear To and From</b> on the gift so it ends up in the right hands and nobody has to play detective.</li>
+              <li><b>Write your recipient’s name on the outside</b> and put your own name (FROM) on a note inside. It’s a Secret Santa, so no peeking.</li>
             </ul>
           </div><br>
 <div class="day-line-title">Thursday at a glance</div>
           <ol class="day-line">
-            <li><b>8:15 &ndash; 9:00 a.m.</b> Arrive at Cineplex. Fruit, muffins &amp; drinks provided.</li>
-            <li><b>9:00 a.m.</b> AGM: Year in Review (yawn, but important)</li>
-            <li><b>12:00 p.m.</b> Lunch</li>
-            <li><b>1:00 p.m.</b> Holiday festivities, including the gift exchange</li>
-            <li><b>3:00 p.m.</b> &amp; we’re off! Everyone heads to the Hard Rock.</li>
+            <li><b>8:15 a.m.</b> Out-of-towners: checked out, packed and ready in the Hyatt lobby</li>
+            <li><b>8:20 a.m.</b> Bus leaves the Hyatt for the Cineplex. Please be on time!</li>
+            <li><b>8:45 &ndash; 9:00 a.m.</b> Arrive at the Cineplex. Bags go to the coat check. Drivers, please arrive by 9:00 at the latest.</li>
+            <li><b>9:00 a.m.</b> Breakfast in the VIP lounge</li>
+            <li><b>9:20 a.m.</b> Make your way into the theatre and get comfy</li>
+            <li><b>9:30 a.m. &ndash; 12:00 p.m.</b> Bushbalm Year in Review (corporate excellence, but the good kind)</li>
+            <li><b>12:00 &ndash; 1:00 p.m.</b> Lunch in the lounge</li>
+            <li><b>1:00 p.m.</b> Elfster gift exchange. Time to find out who your Secret Santa is!</li>
+            <li><b>1:15 p.m.</b> Afternoon game. A little friendly competition. That’s all you’re getting from us.</li>
+            <li><b>2:45 &ndash; 3:00 p.m.</b> We’re off to the Hard Rock, by bus or personal vehicle</li>
             <li class="big"><b>5:30 p.m.</b> The BIG BUSH BASH</li>
           </ol>
 
           <div class="event-tags">
-            <span class="tag">📍 Venue: Cineplex Cinemas Lansdowne VIP Theatre</span>
+            <a class="tag" href="https://share.google/inXJaCRFoaTthqmjb" target="_blank" rel="noopener">📍 Venue: Cineplex Cinemas Lansdowne VIP Theatre</a>
           </div>
         </div>
 
@@ -889,12 +953,30 @@
             <br><br>
             <strong>Bring your +1!</strong> They&rsquo;re welcome at the Bash. Details are under Good to Know.
           </div>
+          <div class="callout" style="margin-top: 12px;">
+            <div class="callout-title">Don’t be late</div>
+            <ul class="callout-list">
+              <li><b>6:45 p.m. is the absolute latest you can arrive</b>, you and your +1. That’s when the evening officially kicks off.</li>
+              <li><b>Dinner is assigned seating.</b> Please stay in your seat through dinner and dessert, because seats account for everyone’s meals and dietary needs. After dessert, mingle away.</li>
+            </ul>
+          </div>
+          <div class="day-line-title" style="margin-top: 14px;">The evening</div>
+          <ol class="day-line">
+            <li><b>5:30 p.m.</b> Cocktail reception: registration, name tags, drinks, live jazz and a little mingling</li>
+            <li><b>6:45 p.m.</b> Champagne toast and speeches</li>
+            <li><b>7:15 p.m.</b> Dinner service begins</li>
+            <li><b>About 8:15 p.m.</b> Dessert and The Bushy Awards. The prestigious, highly anticipated and occasionally unhinged awards are BACK!</li>
+            <li><b>9:30 p.m.</b> Photo booth and DJ dance party</li>
+            <li><b>10:30 p.m.</b> Late-night poutine bar</li>
+            <li><b>12:30 a.m.</b> Photo booth closes. The night wraps up by 1:00.</li>
+          </ol>
+          <div class="event-desc" style="margin-top: 8px;">The bar stays open all evening.</div>
           <div class="event-tags">
-            <span class="tag">📍 Venue: Hard Rock Hotel &amp; Casino Ottawa</span>
+            <a class="tag" href="https://share.google/Q3ho7F13xduuTM7a0" target="_blank" rel="noopener">📍 Venue: Hard Rock Hotel &amp; Casino Ottawa</a>
             <span class="tag">🚪 Room: The Joint</span>
             <span class="tag">⏰ Time: 5:30pm &ndash; 1am</span>
             <span class="tag">🥂 Theme: The Great Gatsby</span>
-            <span class="tag">🛏️ Hotel rooms provided for everyone</span>
+            <span class="tag">🛏️ Hotel rooms for confirmed overnight guests</span>
           </div>
         </div>
 
@@ -958,7 +1040,7 @@
           <span class="event-when">Heads up &middot; Getting around</span>
           <div class="event-title">All aboard, out-of-towners</div>
           <div class="event-desc">
-            A bus is waiting for you! It’ll take you from the <strong>Hyatt</strong> to the <strong>Cineplex</strong> and on to the <strong>Hard Rock</strong>, so you can sit back and let someone else do the driving.
+            A bus is waiting for you! It leaves the <strong>Hyatt</strong> at <strong>8:20 a.m.</strong> on Thursday (be checked out and in the lobby by 8:15) for the <strong>Cineplex</strong>, then takes you on to the <strong>Hard Rock</strong> around 2:45. Sit back and let someone else do the driving.
             <br><br>
             Extra seats are limited, so <strong>Ottawa friends</strong>, please plan to drive yourselves. If that’s not an option, no stress. We’ll coordinate rides and Ubers for you.
           </div>
@@ -970,11 +1052,11 @@
           <div class="event-desc">
             Local? Please drive yourself if possible! If you can’t drive, no stress, we’ll sort rides for you. Just let us know.
             <br><br>
-            Cineplex parking validation covers your <strong>first four hours</strong>. Our day runs longer than that, so you’ll pay the regular parking fee for the extra time when you exit the lot.
+            Plan to arrive by <strong>9:00 a.m.</strong> at the latest. Park in the <strong>underground garage at Lansdowne</strong> and grab a parking ticket. We’ll take care of the validation.
             <br><br>
-            An extra 2.5 hours is estimated at <strong>$12 per vehicle</strong>.
+            Expect to pay about <strong>$12</strong> for parking, which can be reimbursed by Bushbalm. Keep your receipt!
             <br><br>
-            Keep your <strong>parking ticket</strong> on you, you’ll need it on the way out.
+            After the Cineplex, drive straight to the Hard Rock. Got room in your car? Carpool with Ottawa Bushbuds who aren’t driving.
           </div>
         </div>
 
@@ -996,7 +1078,7 @@
       <p class="panel-note">A few more notes</p>
       <ul class="info-list">
         <li>Questions? <strong>Samantha Carter</strong> is your person.</li>
-        <li>Hotels? Covered and arranged by Bushbalm. No need to book your own.</li>
+        <li>Hotels? Arranged by Bushbalm for everyone who confirmed their overnight stay. No need to book your own.</li>
         <li>Bags? With you Thursday morning. We’ve said it three times because someone will still forget. ♡</li>
       </ul>
       <div class="stars-divider">◆ ◇ ◆ ◇ ◆</div>
@@ -1043,9 +1125,9 @@
       <div class="timeline">
         <div class="event">
           <ul class="info-list">
-        <li><strong>Your ID.</strong> The Hard Rock hotel and casino are 19+, so no ID = no entry = deeply tragic.</li>
+        <li><strong>Government-issued photo ID.</strong> You need it for hotel check-in and venue access, and your +1 needs theirs too. The Hard Rock hotel and casino are 19+, so no ID = no entry = deeply tragic.</li>
         <li><strong>Your Big Bush Bash outfit.</strong> Obviously.</li>
-        <li><strong>Your wrapped Elfster gift,</strong> with a clear To and From written on it. It comes to the Cineplex with you Thursday morning.</li>
+        <li><strong>Your wrapped (or bagged) Elfster gift,</strong> with your recipient’s name on the outside and yours on a note inside. It comes to the Cineplex with you Thursday morning.</li>
         <li><strong>Warm layers.</strong> It’s Ottawa. In December. Snow? Sleet? A meteorological betrayal? Who knows. Bring the coat, hat and mitts.</li>
         <li><strong>Everything you need from morning → night on Thursday</strong> all in one bag or suitcase. We’re going straight from the daytime festivities to the Hard Rock, so your essentials need to come with you. Revisit The Bag Situation on the Schedule tab if needed.</li>
         <li>For no particular reason, <strong>leave a little extra space</strong> in your suitcase. Don’t worry about it. 🤭</li>
